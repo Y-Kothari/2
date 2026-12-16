@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gujarat Travel Assistant – Surat Explorer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Gujarati -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#06142E',
+              light: '#0D2147',
+              lighter: '#132D5E',
+            },
+            gold: {
+              DEFAULT: '#FFC928',
+              hover: '#F2B912',
+              soft: '#FFF8E1',
+            },
+            cream: '#FAF7F2',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Gujarati', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #111827;
+      font-family: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif;
+    }
+
+    /* Subtle scrollbar hiding for horizontal nav pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Accordion transition */
+    .accordion-content {
+      transition: max-height 0.25s ease-out, opacity 0.2s ease-out;
+      overflow: hidden;
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+
+    /* Clean Print Styles for Download PDF */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 11px !important;
+      }
+      header,
+      #quick-tabs-bar,
+      aside,
+      .no-print,
+      #toast-container {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .lg\:col-span-8 {
+        grid-column: span 12 / span 12 !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .hero-banner {
+        background: #06142E !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 20px !important;
+      }
+      .bg-navy, .bg-navy-light {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .bg-gold {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .card-shadow {
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+      }
+      a {
+        text-decoration: none !important;
+        color: inherit !important;
+      }
+      #print-only-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/40 selection:text-navy">
+
+  <!-- Print-only Summary Header -->
+  <div id="print-only-header" class="hidden border-b-2 border-navy pb-3 mb-4 px-4 pt-2">
+    <div class="flex justify-between items-center">
+      <div>
+        <h1 class="text-xl font-extrabold text-navy">Gujarat Travel Assistant – Surat Explorer</h1>
+        <p class="text-xs text-gray-600">Official-Style City Itinerary & Transparent Budget Estimate</p>
+      </div>
+      <div class="text-right text-xs text-gray-600">
+        <div>Starting Point: <span id="print-start-point" class="font-semibold text-navy">Surat Railway Station, Surat, Gujarat</span></div>
+        <div>Saved Places: <span id="print-saved-count" class="font-semibold text-navy">18</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. TOP STICKY NAVBAR -->
+  <header class="sticky top-0 z-50 bg-navy border-b border-white/10 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Logo -->
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-gold flex items-center justify-center text-navy font-extrabold shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-white font-bold text-sm sm:text-base tracking-tight" data-i18n="brandTitle">Gujarat Travel Assistant</div>
+          <div class="text-gold text-[10px] font-semibold tracking-widest uppercase" data-i18n="brandSubtitle">OFFICIAL TRIP PLANNER</div>
+        </div>
+      </a>
+
+      <!-- Center Nav Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-white/85">
+        <a href="#day-1" class="hover:text-gold transition-colors" data-i18n="navDestinations">Destinations</a>
+        <a href="#food-section" class="hover:text-gold transition-colors" data-i18n="navFood">Food Finder</a>
+        <a href="#sidebar-actions" class="hover:text-gold transition-colors" data-i18n="navStay">Stay Options</a>
+        <a href="#budget-section" class="hover:text-gold transition-colors" data-i18n="navBudget">Budget &amp; Maps</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="btn-my-trip" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-navy-lighter hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-semibold transition-colors">
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="hidden sm:inline" data-i18n="myTrip">My Trip</span>
+          <span id="nav-saved-count" class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full bg-gold text-navy text-xs font-extrabold">18</span>
+        </button>
+
+        <button id="btn-lang-toggle" type="button" class="px-3 py-1.5 rounded-lg bg-gold hover:bg-gold-hover text-navy text-xs sm:text-sm font-bold transition-colors shadow-sm" aria-label="Toggle language">
+          EN / ગુજરાતી
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO BANNER -->
+  <section id="top" class="hero-banner relative bg-navy text-white overflow-hidden">
+    <!-- Subtle geometric background lines -->
+    <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
+      <line x1="0" y1="350" x2="1200" y2="80" stroke="#FFC928" stroke-width="1" />
+      <line x1="150" y1="400" x2="900" y2="0" stroke="#FFFFFF" stroke-width="1" />
+      <circle cx="980" cy="200" r="190" fill="none" stroke="#FFC928" stroke-width="1" stroke-dasharray="6 6" />
+      <circle cx="980" cy="200" r="130" fill="none" stroke="#FFFFFF" stroke-width="0.7" />
+    </svg>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Hero Left Text -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-bold tracking-wider uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <span data-i18n="heroBadge">GUJARAT TOURISM • SURAT CITY GUIDE</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white" data-i18n="heroTitle">
+            Surat Explorer
+          </h1>
+
+          <p class="text-white/80 text-sm sm:text-base max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+            Discover the Diamond &amp; Silk City on the banks of the Tapi River—from 16th-century fortified heritage and historic wooden Jain temples to modern science galleries, vibrant farsan streets, and sunset views at Dumas Sea Face.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-navy-lighter border border-gold/30 text-gold text-xs font-semibold italic">
+              “Gujarat... A Journey of Endless Beauty”
+            </span>
+            <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-navy-lighter border border-white/15 text-white/90 text-xs font-medium">
+              2 Core Days + 1 Optional Nature Day
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/70 border border-amber-400/40 text-amber-200 text-xs font-medium">
+              <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" /><path d="M12 8v4m0 4h.01" />
+              </svg>
+              Note: Fort &amp; Science Centre closed Mondays
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Right Decorative Gold Vector Card -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl bg-navy-light/90 border border-white/15 p-5 shadow-xl backdrop-blur-sm">
+            <div class="flex justify-between items-start text-[10px] font-bold tracking-wider uppercase mb-4">
+              <span class="text-gold">TAPI RIVERFRONT &amp;<br />HERITAGE</span>
+              <span class="text-white/70 text-right">21.1702° N, 72.8311° E</span>
+            </div>
+
+            <!-- Minimalist Gold SVG Artwork: Surat Fort, Diamond & Cable Bridge -->
+            <div class="my-3 flex justify-center">
+              <svg class="w-full max-w-[260px] h-28" viewBox="0 0 260 110" fill="none">
+                <!-- Horizon arc -->
+                <path d="M15 92 Q130 80 245 92" stroke="#FFC928" stroke-width="1.5" opacity="0.85" />
+                <path d="M15 98 Q130 88 245 98" stroke="#60A5FA" stroke-width="1.2" opacity="0.6" />
+                <!-- Dotted arch -->
+                <path d="M35 88 A95 68 0 0 1 225 88" stroke="#FFC928" stroke-width="1" stroke-dasharray="3 4" opacity="0.65" />
+                <!-- Fort Bastion (Left) -->
+                <path d="M48 86 V56 H56 V62 H64 V56 H74 V62 H82 V56 H90 V86" stroke="#FFC928" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M62 86 V72 A7 7 0 0 1 76 72 V86" stroke="#FFC928" stroke-width="1.5" />
+                <!-- Diamond (Center) -->
+                <polygon points="130,36 150,52 130,84 110,52" stroke="#FFC928" stroke-width="1.8" fill="#FFC928" fill-opacity="0.1" stroke-linejoin="round" />
+                <line x1="110" y1="52" x2="150" y2="52" stroke="#FFC928" stroke-width="1.2" />
+                <polyline points="120,36 130,52 140,36" stroke="#FFC928" stroke-width="1" opacity="0.8" />
+                <!-- Cable Bridge (Right) -->
+                <line x1="194" y1="86" x2="194" y2="38" stroke="#FFC928" stroke-width="1.8" />
+                <line x1="194" y1="42" x2="168" y2="86" stroke="#FFC928" stroke-width="1" opacity="0.85" />
+                <line x1="194" y1="42" x2="220" y2="86" stroke="#FFC928" stroke-width="1" opacity="0.85" />
+                <line x1="194" y1="56" x2="178" y2="86" stroke="#FFC928" stroke-width="0.9" opacity="0.7" />
+                <line x1="194" y1="56" x2="210" y2="86" stroke="#FFC928" stroke-width="0.9" opacity="0.7" />
+              </svg>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+              <span class="text-white/70">Verified SMC &amp; Gujarat Tourism Data</span>
+              <span class="text-gold font-semibold">Surat, GJ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. STICKY QUICK NAVIGATION TABS BAR -->
+  <div id="quick-tabs-bar" class="sticky top-16 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 py-2.5 overflow-x-auto no-scrollbar" aria-label="Itinerary Sections">
+        <a href="#day-1" data-tab="day-1" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-navy text-white shadow-sm">
+          1. Day 1 – Heritage &amp; History
+        </a>
+        <a href="#day-2" data-tab="day-2" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cream text-gray-700 hover:bg-gray-200/70 border border-gray-200">
+          2. Day 2 – Modern &amp; Science
+        </a>
+        <a href="#day-3" data-tab="day-3" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cream text-gray-700 hover:bg-gray-200/70 border border-gray-200">
+          3. Day 3 – Nature &amp; Riverfront
+        </a>
+        <a href="#food-section" data-tab="food-section" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cream text-gray-700 hover:bg-gray-200/70 border border-gray-200">
+          4. Food &amp; Textile Shopping
+        </a>
+        <a href="#budget-section" data-tab="budget-section" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cream text-gray-700 hover:bg-gray-200/70 border border-gray-200">
+          5. Budget Estimator &amp; Maps
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 4. MAIN 2-COLUMN CONTENT LAYOUT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- LEFT COLUMN (68% -> 8/12) -->
+      <div class="lg:col-span-8 space-y-8">
+
+        <!-- Custom Starting Point Card -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gold-soft border border-gold/40 flex items-center justify-center text-amber-700 shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-navy" data-i18n="startPointLabel">CUSTOM STARTING POINT (UPDATES ALL MAPS LINKS)</h2>
+              <p class="text-xs text-gray-500 mt-0.5">Enter your hotel, station, or area in Surat for live Google Maps directions.</p>
+            </div>
+          </div>
+          <div class="w-full sm:w-80 shrink-0">
+            <input
+              id="start-point-input"
+              type="text"
+              value="Surat Railway Station, Surat, Gujarat"
+              placeholder="e.g., Surat Airport, Dumas Road..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-gold focus:border-navy transition"
+            />
+          </div>
+        </div>
+
+        <!-- SECTION 1: DAY 1 -->
+        <section id="day-1" class="scroll-mt-32 space-y-4">
+          <div class="bg-navy rounded-2xl p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-md bg-gold text-navy text-[10px] font-extrabold uppercase tracking-wider">DAY 01</span>
+                <span class="text-xs text-white/75 font-medium">Chowk Bazaar • Shahpor • Nanpura</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight" data-i18n="day1Title">Day 1 – Old Surat Heritage Tour</h2>
+              <p class="text-xs sm:text-sm text-white/80 mt-1">9 curated stops covering Surat’s fortified castle, historic sarai, wooden Jain architecture, and evening riverfront gardens.</p>
+            </div>
+            <a id="btn-route-day1" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-hover text-navy text-xs sm:text-sm font-bold transition shadow-sm no-print">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+              </svg>
+              Day 1 Route on Maps
+            </a>
+          </div>
+          <div id="day-1-list" class="space-y-3.5"></div>
+        </section>
+
+        <!-- SECTION 2: DAY 2 -->
+        <section id="day-2" class="scroll-mt-32 space-y-4 pt-2">
+          <div class="bg-navy rounded-2xl p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-md bg-gold text-navy text-[10px] font-extrabold uppercase tracking-wider">DAY 02</span>
+                <span class="text-xs text-white/75 font-medium">City Light • Parle Point • Dumas Road</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight" data-i18n="day2Title">Day 2 – Modern Surat Explorer</h2>
+              <p class="text-xs sm:text-sm text-white/80 mt-1">Interactive science &amp; diamond galleries, riverside temple darshan, modern retail, local snacks, and sunset at Dumas Sea Face.</p>
+            </div>
+            <a id="btn-route-day2" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-hover text-navy text-xs sm:text-sm font-bold transition shadow-sm no-print">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+              </svg>
+              Day 2 Route on Maps
+            </a>
+          </div>
+
+          <!-- Status Notice: Aquarium Temporarily Closed -->
+          <div class="rounded-2xl bg-red-50 border border-red-200 p-4 flex items-start gap-3 print-break-inside-avoid">
+            <div class="w-8 h-8 rounded-lg bg-red-100 text-red-700 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-bold text-red-900">Jagdishchandra Bose Aquarium (Pal) – Status Notice</h3>
+                <span class="px-2 py-0.5 rounded-full bg-[#FEE2E2] text-[#991B1B] border border-red-300 text-[10px] font-extrabold tracking-wide uppercase">TEMPORARILY CLOSED</span>
+              </div>
+              <p class="text-xs text-red-800/90 mt-1">Temporarily closed while the official SMC maintenance notice remains active. Excluded from active itinerary stops until reopening is officially confirmed by Surat Municipal Corporation.</p>
+            </div>
+          </div>
+
+          <div id="day-2-list" class="space-y-3.5"></div>
+        </section>
+
+        <!-- SECTION 3: DAY 3 -->
+        <section id="day-3" class="scroll-mt-32 space-y-4 pt-2">
+          <div class="bg-navy rounded-2xl p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-md bg-gold text-navy text-[10px] font-extrabold uppercase tracking-wider">DAY 03</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider">OPTIONAL DAY</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight" data-i18n="day3Title">Day 3 – Nature, Parks &amp; Riverfront (Optional)</h2>
+              <p class="text-xs sm:text-sm text-white/80 mt-1">Extended 4-stop itinerary for families and spiritual travelers exploring Varachha, Katargam, Jahangirpura, and Adajan.</p>
+            </div>
+            <a id="btn-route-day3" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-hover text-navy text-xs sm:text-sm font-bold transition shadow-sm no-print">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+              </svg>
+              Day 3 Route on Maps
+            </a>
+          </div>
+          <div id="day-3-list" class="space-y-3.5"></div>
+        </section>
+
+        <!-- SECTION 4: FOOD & TEXTILE SHOPPING GUIDE -->
+        <section id="food-section" class="scroll-mt-32 space-y-6 pt-2">
+          <div class="bg-navy rounded-2xl p-5 sm:p-6 text-white shadow-sm">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-gold text-navy text-[10px] font-extrabold uppercase tracking-wider mb-1.5">CULINARY &amp; TEXTILE HERITAGE</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight" data-i18n="foodTitle">Local Food &amp; Textile Shopping Guide</h2>
+            <p class="text-xs sm:text-sm text-white/80 mt-1">Authentic Surti delicacies and iconic textile hubs. Linked directly to Google Maps search without unverified vendor pricing.</p>
+          </div>
+
+          <!-- Must-Try Surti Specialties -->
+          <div>
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="text-base sm:text-lg font-extrabold text-navy flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-gold"></span>
+                Must-Try Surti Specialties
+              </h3>
+              <a href="https://www.google.com/maps/search/famous+farsan+food+in+Surat" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-amber-700 hover:text-navy underline underline-offset-4 no-print">
+                Open Full Food Finder →
+              </a>
+            </div>
+            <div id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Textile Markets & Bazaars -->
+          <div class="pt-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-navy flex items-center gap-2 mb-3.5">
+              <span class="w-1.5 h-5 rounded-full bg-navy"></span>
+              Textile Markets &amp; Bazaars
+            </h3>
+            <div id="market-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: BUDGET ESTIMATOR & ROUTE PLANNER -->
+        <section id="budget-section" class="scroll-mt-32 space-y-5 pt-2 print-break-inside-avoid">
+          <div class="bg-navy rounded-2xl p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-gold text-navy text-[10px] font-extrabold uppercase tracking-wider mb-1.5">TRANSPARENT TRIP PLANNER</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight" data-i18n="budgetTitle">Budget Estimator &amp; Route Planner</h2>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-navy-lighter border border-white/15 text-xs font-medium text-white/90">
+              Official Tickets Separated from User Estimates
+            </span>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 card-shadow space-y-5">
+            <!-- Top Controls Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <!-- Adults -->
+              <div class="rounded-xl border border-gray-200 p-3 bg-cream/40">
+                <div class="text-[11px] font-bold text-gray-600 uppercase tracking-wide mb-2">Adults (17–60 yrs)</div>
+                <div class="flex items-center justify-between">
+                  <button type="button" id="adults-minus" class="w-8 h-8 rounded-lg bg-navy text-white font-bold hover:bg-navy-lighter transition">−</button>
+                  <span id="adults-count" class="text-lg font-extrabold text-navy">2</span>
+                  <button type="button" id="adults-plus" class="w-8 h-8 rounded-lg bg-gold text-navy font-bold hover:bg-gold-hover transition">+</button>
+                </div>
+              </div>
+
+              <!-- Children -->
+              <div class="rounded-xl border border-gray-200 p-3 bg-cream/40">
+                <div class="text-[11px] font-bold text-gray-600 uppercase tracking-wide mb-2">Children (3–16 yrs)</div>
+                <div class="flex items-center justify-between">
+                  <button type="button" id="children-minus" class="w-8 h-8 rounded-lg bg-navy text-white font-bold hover:bg-navy-lighter transition">−</button>
+                  <span id="children-count" class="text-lg font-extrabold text-navy">1</span>
+                  <button type="button" id="children-plus" class="w-8 h-8 rounded-lg bg-gold text-navy font-bold hover:bg-gold-hover transition">+</button>
+                </div>
+              </div>
+
+              <!-- Number of Days -->
+              <div class="rounded-xl border border-gray-200 p-3 bg-cream/40">
+                <label for="days-select" class="block text-[11px] font-bold text-gray-600 uppercase tracking-wide mb-2">Number of Days</label>
+                <select id="days-select" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-gold">
+                  <option value="2" selected>2 Days (Core Plan)</option>
+                  <option value="3">3 Days (with Nature Day)</option>
+                </select>
+              </div>
+
+              <!-- Transport Mode -->
+              <div class="rounded-xl border border-gray-200 p-3 bg-cream/40">
+                <label for="transport-select" class="block text-[11px] font-bold text-gray-600 uppercase tracking-wide mb-2">Transport Mode</label>
+                <select id="transport-select" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-gold">
+                  <option value="Auto-Rickshaw" selected>Auto-Rickshaw</option>
+                  <option value="BRTS/Sitilink">BRTS / Sitilink Bus</option>
+                  <option value="App-based Cab">App-based Cab</option>
+                  <option value="Private Car">Private Car</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Two-Column Breakdown -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Official Entry Tickets -->
+              <div class="rounded-2xl border border-gray-200 p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy">1. Official Entry Tickets</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] text-[10px] font-bold">Verified SMC Rates</span>
+                </div>
+                <p class="text-[11px] text-gray-500">Automatically calculated from published SMC tariffs. Toggle galleries below:</p>
+
+                <label class="flex items-start justify-between gap-3 p-3 rounded-xl border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                  <div class="flex items-start gap-2.5">
+                    <input type="checkbox" id="chk-fort" checked class="mt-0.5 w-4 h-4 accent-navy rounded" />
+                    <div>
+                      <div class="text-xs font-bold text-navy">Surat Fort + Sardar Patel Museum</div>
+                      <div class="text-[11px] text-gray-500">Day 1 • ₹100 Adult | ₹50 Child (3–16)</div>
+                    </div>
+                  </div>
+                  <span id="cost-fort" class="text-xs font-extrabold text-navy">₹250</span>
+                </label>
+
+                <label class="flex items-start justify-between gap-3 p-3 rounded-xl border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                  <div class="flex items-start gap-2.5">
+                    <input type="checkbox" id="chk-science" checked class="mt-0.5 w-4 h-4 accent-navy rounded" />
+                    <div>
+                      <div class="text-xs font-bold text-navy">Science Centre + Diamond Gallery</div>
+                      <div class="text-[11px] text-gray-500">Day 2 • ₹60 Adult | ₹40 Child (5–18)</div>
+                    </div>
+                  </div>
+                  <span id="cost-science" class="text-xs font-extrabold text-navy">₹160</span>
+                </label>
+
+                <label class="flex items-start justify-between gap-3 p-3 rounded-xl border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                  <div class="flex items-start gap-2.5">
+                    <input type="checkbox" id="chk-khoj" class="mt-0.5 w-4 h-4 accent-navy rounded" />
+                    <div>
+                      <div class="text-xs font-bold text-navy">Khoj Museum (Optional Add-on)</div>
+                      <div class="text-[11px] text-gray-500">Day 2 • ₹60 Adult | ₹40 Child (5–18)</div>
+                    </div>
+                  </div>
+                  <span id="cost-khoj" class="text-xs font-extrabold text-navy">₹0</span>
+                </label>
+
+                <label class="flex items-start justify-between gap-3 p-3 rounded-xl border border-gray-200 hover:bg-gray-50 cursor-pointer">
+                  <div class="flex items-start gap-2.5">
+                    <input type="checkbox" id="chk-play" class="mt-0.5 w-4 h-4 accent-navy rounded" />
+                    <div>
+                      <div class="text-xs font-bold text-navy">Power of Play (Ages 3–12)</div>
+                      <div class="text-[11px] text-gray-500">Day 2 • ₹40 per child</div>
+                    </div>
+                  </div>
+                  <span id="cost-play" class="text-xs font-extrabold text-navy">₹0</span>
+                </label>
+              </div>
+
+              <!-- User-Editable Estimates -->
+              <div class="rounded-2xl border border-gray-200 p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy">2. User-Editable Estimates</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] text-[10px] font-bold">Editable by You</span>
+                </div>
+                <p class="text-[11px] text-gray-500">Variable expenses depend on personal dining and shopping choices:</p>
+
+                <div class="p-3 rounded-xl border border-gray-200 flex items-center justify-between gap-3">
+                  <div>
+                    <label for="input-food" class="block text-xs font-bold text-navy">Food &amp; Meals (₹ / person / day)</label>
+                    <div class="text-[11px] text-gray-500">User-editable meal allowance</div>
+                  </div>
+                  <input id="input-food" type="number" min="0" value="400" class="w-24 text-right rounded-lg border border-gray-300 px-2.5 py-1.5 text-sm font-bold text-navy focus:outline-none focus:ring-2 focus:ring-gold" />
+                </div>
+
+                <div class="p-3 rounded-xl border border-gray-200 flex items-center justify-between gap-3">
+                  <div>
+                    <label for="input-transport" class="block text-xs font-bold text-navy">Local Transport (₹ / group / day)</label>
+                    <div id="transport-hint" class="text-[11px] text-gray-500">Mode: Auto-Rickshaw (editable)</div>
+                  </div>
+                  <input id="input-transport" type="number" min="0" value="500" class="w-24 text-right rounded-lg border border-gray-300 px-2.5 py-1.5 text-sm font-bold text-navy focus:outline-none focus:ring-2 focus:ring-gold" />
+                </div>
+
+                <div class="p-3 rounded-xl border border-gray-200 flex items-center justify-between gap-3">
+                  <div>
+                    <label for="input-shopping" class="block text-xs font-bold text-navy">Shopping &amp; Misc (₹ total trip)</label>
+                    <div class="text-[11px] text-gray-500">Textiles, Ghari boxes, souvenirs</div>
+                  </div>
+                  <input id="input-shopping" type="number" min="0" value="1000" class="w-24 text-right rounded-lg border border-gray-300 px-2.5 py-1.5 text-sm font-bold text-navy focus:outline-none focus:ring-2 focus:ring-gold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Summary Navy Box -->
+            <div class="bg-navy rounded-2xl p-5 text-white space-y-4">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="rounded-xl bg-navy-light border border-white/10 p-3">
+                  <div class="text-[10px] text-white/65 font-medium">Official Entry Tickets</div>
+                  <div id="sum-tickets" class="text-lg font-extrabold text-emerald-400 mt-0.5">₹410</div>
+                </div>
+                <div class="rounded-xl bg-navy-light border border-white/10 p-3">
+                  <div class="text-[10px] text-white/65 font-medium">Food &amp; Meals (Est.)</div>
+                  <div id="sum-food" class="text-lg font-extrabold text-white mt-0.5">₹2,400</div>
+                </div>
+                <div class="rounded-xl bg-navy-light border border-white/10 p-3">
+                  <div class="text-[10px] text-white/65 font-medium">Local Transport (Est.)</div>
+                  <div id="sum-transport" class="text-lg font-extrabold text-white mt-0.5">₹1,000</div>
+                </div>
+                <div class="rounded-xl bg-navy-light border border-white/10 p-3">
+                  <div class="text-[10px] text-white/65 font-medium">Shopping &amp; Misc (Est.)</div>
+                  <div id="sum-shopping" class="text-lg font-extrabold text-white mt-0.5">₹1,000</div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-gold">COMBINED ESTIMATED TRIP BUDGET</div>
+                  <div class="flex items-baseline gap-2.5 mt-0.5">
+                    <span id="sum-total" class="text-3xl font-extrabold text-white">₹4,810</span>
+                    <span id="sum-per-person" class="text-xs font-semibold text-gold">(₹1,603 / person)</span>
+                  </div>
+                </div>
+                <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold hover:bg-gold-hover text-navy text-xs sm:text-sm font-extrabold transition shadow-sm no-print">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Download PDF with Budget
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT STICKY SIDEBAR (32% -> 4/12) -->
+      <aside id="sidebar-actions" class="lg:col-span-4 space-y-5 lg:sticky lg:top-[128px] no-print">
+
+        <!-- Trip Actions & Export Card -->
+        <div class="bg-navy rounded-2xl p-5 text-white shadow-md space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold">Trip Actions &amp; Export</h2>
+            <span class="px-2 py-0.5 rounded bg-gold text-navy text-[10px] font-extrabold tracking-wider">READY</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <a id="btn-complete-route" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gold hover:bg-gold-hover text-navy text-sm font-extrabold transition shadow-sm text-center">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+              </svg>
+              Open Complete Route on Google Maps
+            </a>
+
+            <button type="button" onclick="window.print()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-navy text-sm font-bold transition shadow-sm">
+              <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
+              </svg>
+              Download PDF Itinerary
+            </button>
+
+            <button id="btn-reset-plan" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-lighter hover:bg-white/15 border border-white/15 text-white text-sm font-semibold transition">
+              <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+              Reset / Customize Plan
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 space-y-2.5">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-white/55">QUICK TRIP TOOLS</div>
+            <button id="btn-add-all" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-navy-light hover:bg-white/10 border border-white/10 text-xs font-semibold transition">
+              <span>+ Add All Places to My Trip</span>
+              <span id="sidebar-saved-badge" class="px-2 py-0.5 rounded-full bg-navy text-white/90 text-[10px] font-bold">18 saved</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-copy-plan" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-navy-light hover:bg-white/10 border border-white/10 text-xs font-semibold transition">
+                <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                Copy This Plan
+              </button>
+              <button id="btn-whatsapp" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition">
+                Share WhatsApp
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a href="https://www.google.com/maps/search/best+hotels+in+Surat+Gujarat" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-3 py-2 rounded-xl bg-navy-light hover:bg-white/10 border border-white/10 text-xs font-semibold text-white/90 transition">
+                Stay Options
+              </a>
+              <button id="btn-safety-jump" type="button" class="inline-flex items-center justify-center px-3 py-2 rounded-xl bg-navy-light hover:bg-white/10 border border-white/10 text-xs font-semibold text-white/90 transition">
+                Safety Tips
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Getting Around Surat Card -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 card-shadow space-y-3">
+          <h2 class="text-base font-extrabold text-navy flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gold"></span>
+            Getting Around Surat
+          </h2>
+
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-cream/60 border border-gray-200/80">
+              <div class="text-xs font-bold text-navy">BRTS City Bus (Sitilink)</div>
+              <p class="text-[11px] text-gray-600 mt-0.5 leading-relaxed">Dedicated bus corridors connecting Surat Station, City Light, Adajan, Varachha, and Dumas Road.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-cream/60 border border-gray-200/80">
+              <div class="text-xs font-bold text-navy">Auto-Rickshaws</div>
+              <p class="text-[11px] text-gray-600 mt-0.5 leading-relaxed">Widely available across Old Surat (Chowk Bazaar) and modern hubs; confirm fare or meter before boarding.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-cream/60 border border-gray-200/80">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-navy">Surat Metro</div>
+                <span class="px-1.5 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] text-[9px] font-extrabold uppercase">VERIFY STATUS</span>
+              </div>
+              <p class="text-[11px] text-gray-600 mt-0.5 leading-relaxed">Under phased development by GMRC; verify official operational corridor updates before relying on Metro transit.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-cream/60 border border-gray-200/80">
+              <div class="text-xs font-bold text-navy">App-based Cabs</div>
+              <p class="text-[11px] text-gray-600 mt-0.5 leading-relaxed">Convenient for longer stretches such as Dumas Sea Face, Jahangirpura, and Airport transfers.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-cream/60 border border-gray-200/80">
+              <div class="text-xs font-bold text-navy">Walking</div>
+              <p class="text-[11px] text-gray-600 mt-0.5 leading-relaxed">Ideal for the compact Chowk Bazaar heritage cluster (Surat Fort, Clock Tower, Mughal Sarai).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- A-to-Z Travel Essentials Accordion -->
+        <div id="essentials-card" class="bg-white rounded-2xl border border-gray-200 p-5 card-shadow space-y-3">
+          <h2 class="text-base font-extrabold text-navy flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-navy"></span>
+            A-to-Z Travel Essentials
+          </h2>
+
+          <div class="space-y-2" id="accordion-container">
+            <!-- Item 1 (Expanded by default) -->
+            <div class="rounded-xl border border-gray-200 overflow-hidden">
+              <button type="button" class="accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-navy bg-cream/50 hover:bg-cream transition" aria-expanded="true">
+                <span>Monday Closure Notice</span>
+                <span class="accordion-icon text-amber-600 font-extrabold text-sm">−</span>
+              </button>
+              <div class="accordion-content px-3.5 pb-3 pt-1 text-[11px] text-gray-600 leading-relaxed" style="max-height: 200px; opacity: 1;">
+                <strong class="text-navy">Surat Fort (Sardar Patel Museum)</strong> and <strong class="text-navy">Science Centre (City Light)</strong> remain <strong class="text-navy">closed on Mondays</strong> and specified public holidays. Plan heritage &amp; museum visits Tuesday–Sunday.
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="rounded-xl border border-gray-200 overflow-hidden">
+              <button type="button" class="accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-navy bg-cream/50 hover:bg-cream transition" aria-expanded="false">
+                <span>Best Time to Visit</span>
+                <span class="accordion-icon text-amber-600 font-extrabold text-sm">+</span>
+              </button>
+              <div class="accordion-content px-3.5 text-[11px] text-gray-600 leading-relaxed" style="max-height: 0px; opacity: 0;">
+                <div class="pb-3 pt-1">October to February offers pleasant weather for walking Old Surat and enjoying seasonal winter delicacies like <strong>Undhiyu</strong> and <strong>Ponk</strong>. Summers (April–June) can be hot and humid.</div>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="rounded-xl border border-gray-200 overflow-hidden">
+              <button type="button" class="accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-navy bg-cream/50 hover:bg-cream transition" aria-expanded="false">
+                <span>How to Reach Surat</span>
+                <span class="accordion-icon text-amber-600 font-extrabold text-sm">+</span>
+              </button>
+              <div class="accordion-content px-3.5 text-[11px] text-gray-600 leading-relaxed" style="max-height: 0px; opacity: 0;">
+                <div class="pb-3 pt-1"><strong>Air:</strong> Surat International Airport (STV) near Dumas Road. <strong>Rail:</strong> Surat Junction (ST) on the main Mumbai–Ahmedabad line. <strong>Road:</strong> Well connected via NH-48.</div>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="rounded-xl border border-gray-200 overflow-hidden">
+              <button type="button" class="accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-navy bg-cream/50 hover:bg-cream transition" aria-expanded="false">
+                <span>Important Warnings</span>
+                <span class="accordion-icon text-amber-600 font-extrabold text-sm">+</span>
+              </button>
+              <div class="accordion-content px-3.5 text-[11px] text-gray-600 leading-relaxed" style="max-height: 0px; opacity: 0;">
+                <div class="pb-3 pt-1">Follow tidal safety advisories at Dumas Sea Face and avoid venturing into deep mudflats. Always double-check retail availability before visiting wholesale textile towers on Ring Road.</div>
+              </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div id="safety-dress-item" class="rounded-xl border border-gray-200 overflow-hidden">
+              <button type="button" class="accordion-btn w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-navy bg-cream/50 hover:bg-cream transition" aria-expanded="false">
+                <span>Safety &amp; Dress Code</span>
+                <span class="accordion-icon text-amber-600 font-extrabold text-sm">+</span>
+              </button>
+              <div class="accordion-content px-3.5 text-[11px] text-gray-600 leading-relaxed" style="max-height: 0px; opacity: 0;">
+                <div class="pb-3 pt-1">Modest attire is appreciated at Chintamani Jain Temple, Ambika Niketan, ISKCON, and BAPS Swaminarayan Temple. Carry light cotton clothing, water, and comfortable walking shoes for Old Surat lanes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- DECORATIVE HERITAGE SKYLINE BANNER -->
+  <section class="mt-8 pt-10 bg-cream border-t border-gray-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="text-[10px] font-bold tracking-[0.2em] uppercase text-amber-700 mb-1">OFFICIAL HERITAGE &amp; CULTURAL SHOWCASE</div>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-navy">“Gujarat... A Journey of Endless Beauty”</h2>
+      <p class="text-xs text-gray-500 mt-1 max-w-xl mx-auto">From the historic bastions of Surat Castle and the Tapi Riverfront to Gujarat’s iconic architectural landmarks.</p>
+
+      <!-- Minimalist Skyline Vector -->
+      <div class="mt-6 flex justify-center overflow-hidden">
+        <svg class="w-full max-w-4xl h-20" viewBox="0 0 900 90" fill="none">
+          <!-- Ground line -->
+          <rect x="0" y="82" width="900" height="8" fill="#06142E" />
+          <!-- Fort -->
+          <path d="M120 82 V48 H134 V56 H148 V48 H162 V56 H176 V48 H190 V82Z" fill="#06142E" />
+          <rect x="148" y="64" width="14" height="18" fill="#FFC928" />
+          <!-- Cable Bridge -->
+          <line x1="295" y1="82" x2="295" y2="18" stroke="#06142E" stroke-width="5" />
+          <line x1="295" y1="22" x2="230" y2="82" stroke="#FFC928" stroke-width="2" />
+          <line x1="295" y1="22" x2="360" y2="82" stroke="#FFC928" stroke-width="2" />
+          <line x1="295" y1="42" x2="255" y2="82" stroke="#06142E" stroke-width="1.5" />
+          <line x1="295" y1="42" x2="335" y2="82" stroke="#06142E" stroke-width="1.5" />
+          <!-- Temple Shikhara -->
+          <polygon points="450,16 485,82 415,82" fill="#06142E" />
+          <polygon points="450,28 468,82 432,82" fill="#FFC928" opacity="0.25" />
+          <line x1="450" y1="16" x2="450" y2="6" stroke="#FFC928" stroke-width="2" />
+          <!-- Modern Civic Building -->
+          <rect x="530" y="42" width="84" height="40" fill="#06142E" />
+          <rect x="542" y="52" width="12" height="18" fill="#FFC928" />
+          <rect x="566" y="52" width="12" height="18" fill="#FFC928" />
+          <rect x="590" y="52" width="12" height="18" fill="#FFC928" />
+          <!-- Clock Tower -->
+          <rect x="665" y="28" width="22" height="54" fill="#06142E" />
+          <circle cx="676" cy="40" r="6" fill="#FFC928" />
+          <!-- Diamond -->
+          <polygon points="755,28 784,48 755,82 726,48" fill="#06142E" />
+          <line x1="726" y1="48" x2="784" y2="48" stroke="#FFC928" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs">
+        <div class="space-y-2">
+          <div class="font-extrabold text-sm text-white">Gujarat Travel Assistant – Surat Explorer</div>
+          <p class="text-white/65 leading-relaxed">Curated city itinerary aligned with Surat Municipal Corporation (SMC) and Gujarat Tourism visitor advisories.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-gold">QUICK ITINERARY JUMPS</div>
+          <ul class="space-y-1 text-white/75">
+            <li><a href="#day-1" class="hover:text-gold transition">Day 1 – Old Surat Heritage Tour</a></li>
+            <li><a href="#day-2" class="hover:text-gold transition">Day 2 – Modern Surat Explorer</a></li>
+            <li><a href="#day-3" class="hover:text-gold transition">Day 3 – Nature, Parks &amp; Riverfront (Optional)</a></li>
+            <li><a href="#food-section" class="hover:text-gold transition">Surti Food &amp; Textile Bazaars</a></li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-gold">VERIFICATION NOTICE</div>
+          <p class="text-white/65 leading-relaxed">Official ticket tariffs and Monday closures reflect SMC published schedules for Surat Fort and Science Centre. Always verify seasonal timings, gate entry, and Dumas tidal conditions locally before travel.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/55">
+        <span>© 2026 Gujarat Travel Assistant – Surat City Guide</span>
+        <span class="text-gold font-semibold">Gujarat... A Journey of Endless Beauty</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none"></div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =============================================
+    // DATA: Itinerary Stops, Food & Textile Markets
+    // =============================================
+    const DAY_STOPS = {
+      1: [
+        { id: 'd1-1', num: 1, name: 'Surat Fort + Sardar Vallabhbhai Patel Museum', status: 'verified', area: 'Chowk Bazaar • Starting anchor of Old Surat Heritage Tour', desc: '16th-century riverfront fortification built on the banks of the Tapi, housing the Sardar Vallabhbhai Patel Museum heritage collection.', ticket: 'Adult ₹100 | Children (3–16) ₹50 | Senior (60+) ₹50', hours: 'Tue–Sun: 10:00 AM – 6:00 PM (Closed Mondays & specified holidays)', query: 'Surat Fort, Chowk Bazaar, Surat, Gujarat' },
+        { id: 'd1-2', num: 2, name: 'Surat Clock Tower', status: 'verified', area: 'Chowk Bazaar • Adjacent to Chowk Bazaar', desc: 'Victorian-era clock tower standing at the historic commercial crossroads of Old Surat.', ticket: 'Free (Exterior street landmark viewing)', hours: 'Open 24 hours (Public square)', query: 'Surat Clock Tower, Chowk Bazaar, Surat, Gujarat' },
+        { id: 'd1-3', num: 3, name: 'Mughal Sarai', status: 'verify', area: 'Chowk Bazaar • Walkable from Clock Tower', desc: '17th-century Mughal caravanserai originally built for pilgrims and travelers, later serving as the Surat Municipal Corporation headquarters.', ticket: 'Verify at gate (SMC heritage building)', hours: 'Civic hours (Verify visitor access at gate)', query: 'Mughal Sarai, Surat, Gujarat' },
+        { id: 'd1-4', num: 4, name: "Khudawand Khan's Tomb", status: 'verify', area: 'Chakla Bazaar • Old Surat heritage lane', desc: 'Historic Indo-Islamic mausoleum commemorating 16th-century governor Khudawand Khan near Chakla Bazaar.', ticket: 'Free / Verify at site', hours: 'Daylight hours recommended', query: 'Khudawand Khan Tomb, Surat, Gujarat' },
+        { id: 'd1-5', num: 5, name: 'Chintamani Jain Temple', status: 'verify', area: 'Shahpor • Shahpor heritage quarter', desc: 'Centuries-old Jain derasar renowned for intricate traditional wooden carvings and vegetable-dye frescoes.', ticket: 'Free entry (Temple guidelines apply)', hours: 'Morning & evening darshan hours (Verify locally)', query: 'Chintamani Jain Temple, Shahpor, Surat, Gujarat' },
+        { id: 'd1-6', num: 6, name: 'Gopi Talav', status: 'verify', area: 'Gopipura • Gopipura recreational zone', desc: 'Historic 16th-century water reservoir restored into a landscaped civic lakefront and heritage plaza.', ticket: 'Verify current SMC gate fee at entrance', hours: 'Verify current SMC park timings', query: 'Gopi Talav, Surat, Gujarat' },
+        { id: 'd1-7', num: 7, name: 'Local Surat Food Stop (Old Surat Farsan Trail)', status: 'verified', area: 'Chowk / Gopipura / Zampa Bazaar • Linked to Food Finder', desc: 'Sample freshly steamed Surti Locho, Khaman, Sev Khamani, and traditional Ghari sweets in Old Surat.', ticket: 'Pay per order (No fixed vendor price)', hours: 'Morning to late evening', query: 'Famous Farsan Chowk Bazaar, Surat, Gujarat', foodLink: true },
+        { id: 'd1-8', num: 8, name: 'Dutch Garden', status: 'verify', area: 'Nanpura • Nanpura riverfront', desc: 'Tranquil landscaped garden preserving 17th- and 18th-century Dutch and Armenian mausoleums near the Tapi river.', ticket: 'Free / Verify at gate', hours: 'Morning & evening garden hours', query: 'Dutch Garden, Nanpura, Surat, Gujarat' },
+        { id: 'd1-9', num: 9, name: 'Gandhi Baug', status: 'verify', area: 'Chowk Bazaar • Final Day 1 stop near Surat Castle', desc: 'Lush central public garden beside the Tapi riverfront, popular for evening walks.', ticket: 'Verify at gate', hours: 'Morning & evening public park hours', query: 'Gandhi Baug, Surat, Gujarat' },
+      ],
+      2: [
+        { id: 'd2-1', num: 1, name: 'Science Centre, City Light', status: 'verified', area: 'City Light Road • Note: Sardar Patel Museum collection is at Surat Fort (Day 1), not separately here.', desc: 'Multi-gallery civic complex featuring interactive science exhibits, the Diamond Gallery, and Khoj Museum.', ticket: 'Science Centre + Diamond Gallery: ₹60 Adult / ₹40 Child (5–18) | Khoj Museum: ₹60 Adult / ₹40 Child (5–18) | Power of Play: ₹40 (Ages 3–12)', hours: 'Visiting: 9:30 AM – 4:30 PM | Ticket sales: 9:30 AM – 3:00 PM (Closed Mondays & specified holidays)', query: 'Science Centre, City Light, Surat, Gujarat' },
+        { id: 'd2-2', num: 2, name: 'Ambika Niketan Temple', status: 'verified', area: 'Parle Point • Parle Point Tapi riverbank', desc: 'Revered riverside temple dedicated to Goddess Ashtabhuja Ambika overlooking the Tapi river at Parle Point.', ticket: 'Free entry', hours: 'Morning & evening temple darshan hours', query: 'Ambika Niketan Temple, Parle Point, Surat, Gujarat' },
+        { id: 'd2-3', num: 3, name: 'VR Surat', status: 'verify', area: 'Dumas Road • Dumas Road corridor', desc: 'Contemporary lifestyle, art installation, and dining destination along Dumas Road.', ticket: 'Free entry (Parking & retail separate)', hours: '11:00 AM – 10:00 PM (Verify store hours)', query: 'VR Surat, Dumas Road, Surat, Gujarat' },
+        { id: 'd2-4', num: 4, name: 'Local Surat Food Stop (Dumas Road / Piplod Hub)', status: 'verified', area: 'Piplod / Dumas Road • Linked to Food Finder', desc: 'Refuel with Surti snacks, seasonal Ponk (in winter), or evening refreshments en route to Dumas Beach.', ticket: 'Pay per order', hours: 'Afternoon & evening', query: 'Food street Piplod Dumas Road, Surat, Gujarat', foodLink: true },
+        { id: 'd2-5', num: 5, name: 'Dumas Beach / Dumas Sea Face', status: 'verified', area: 'Dumas • Final evening destination of Day 2', desc: 'Arabian Sea coastline and promenade famous for sunset sea breezes and evening snacks.', ticket: 'Free public sea face', hours: 'Best visited before sunset (Follow tidal safety advisories)', query: 'Dumas Beach, Surat, Gujarat' },
+      ],
+      3: [
+        { id: 'd3-1', num: 1, name: 'Sarthana Nature Park', status: 'verify', area: 'Varachha • Optional Day Stop 1', desc: 'Zoological and botanical park managed by Surat Municipal Corporation along the Tapi river.', ticket: 'Verify current SMC zoo entry tariff at gate', hours: 'Closed Mondays (Verify current SMC seasonal hours)', query: 'Sarthana Nature Park, Surat, Gujarat' },
+        { id: 'd3-2', num: 2, name: 'Lake Garden, Katargam', status: 'verify', area: 'Katargam • Optional Day Stop 2', desc: 'Community lakefront park with walking paths and green lawns in Katargam.', ticket: 'Verify at gate', hours: 'Morning & evening park hours', query: 'Lake Garden, Katargam, Surat, Gujarat' },
+        { id: 'd3-3', num: 3, name: 'ISKCON Temple, Jahangirpura', status: 'verified', area: 'Jahangirpura • Optional Day Stop 3', desc: 'Serene Sri Sri Radha Damodar temple complex near the Tapi river in Jahangirpura.', ticket: 'Free entry', hours: 'Morning & evening darshan hours', query: 'ISKCON Temple, Jahangirpura, Surat, Gujarat' },
+        { id: 'd3-4', num: 4, name: 'BAPS Swaminarayan Temple, Adajan', status: 'verified', area: 'Adajan • Optional Day Stop 4', desc: 'Intricately carved stone temple complex on the Adajan riverfront.', ticket: 'Free entry', hours: 'Morning & evening darshan hours', query: 'BAPS Swaminarayan Temple, Adajan, Surat, Gujarat' },
+      ],
+    };
+
+    const FOOD_ITEMS = [
+      { badge: 'SIGNATURE SAVORY', name: 'Surti Locho', avail: 'Year-round (Morning & Evening)', desc: 'Steamed gram-flour delicacy served hot with green chutney, sev, and spices.', hubs: 'Chowk Bazaar, Gopipura, Adajan, Piplod', query: 'Surti Locho Surat' },
+      { badge: 'STEAMED FARSAN', name: 'Khaman', avail: 'Year-round (Breakfast)', desc: 'Soft, spongy fermented chickpea-flour squares tempered with mustard seeds and curry leaves.', hubs: 'Old Surat, Ring Road, City Light', query: 'Famous Khaman Surat' },
+      { badge: 'SWEET & TANGY', name: 'Sev Khamani', avail: 'Year-round', desc: 'Crumbled chana dal snack topped with fine sev, pomegranate pearls, and fresh coriander.', hubs: 'Zampa Bazaar, Gopipura, Adajan', query: 'Sev Khamani Surat' },
+      { badge: 'HERITAGE SWEET', name: 'Ghari', avail: 'Year-round (Peak during Chandani Padva)', desc: 'Rich circular sweet made with mawa, pure ghee, and dry fruits—Surat’s iconic edible souvenir.', hubs: 'Bhagal, Chowk Bazaar, Parle Point', query: 'Surti Ghari Surat' },
+      { badge: 'FESTIVE CASSEROLE', name: 'Undhiyu', avail: 'Winter & Uttarayan Favorite', desc: 'Slow-cooked mixed winter vegetable delicacy prepared with surti papdi, purple yam, and muthiya.', hubs: 'Traditional Gujarati Thali & Farsan Hubs', query: 'Best Undhiyu Surat' },
+      { badge: 'WINTER EXCLUSIVE', name: 'Ponk (Seasonal)', avail: 'Nov – Feb Only (Winter Harvest)', desc: 'Tender roasted sorghum (jowar) pearls served with spicy sev, lemon, and green garlic chutney.', hubs: 'Dumas Road, Adajan, Pal Seasonal Stalls', query: 'Surti Ponk Surat' },
+    ];
+
+    const MARKETS = [
+      { name: 'Chowk Bazaar', badge: 'Historic Street Market', badgeClass: 'bg-navy text-white', area: 'Old Surat (Near Surat Fort)', desc: 'Bustling heritage bazaar for traditional textiles, brassware, everyday fabrics, and authentic Surti farsan.', note: null, query: 'Chowk Bazaar, Surat, Gujarat' },
+      { name: 'Ring Road Textile Market', badge: 'Wholesale & Retail Hub', badgeClass: 'bg-[#FEF3C7] text-[#92400E]', area: 'Ring Road, Surat', desc: 'India’s famed synthetic and dress-material textile corridor featuring multi-storey textile trade centers.', note: 'Many wholesale showrooms deal primarily in bulk orders; verify retail availability before visiting.', query: 'Ring Road Textile Market, Surat, Gujarat' },
+      { name: 'Saree Markets', badge: 'Bridal & Festive Weaves', badgeClass: 'bg-navy text-white', area: 'Ring Road / Sahara Darwaja / Ghod Dod Road', desc: 'Wide range of embroidered, bandhani, silk-blend, and festive sarees across wholesale markets and retail showrooms.', note: null, query: 'Saree Market Sahara Darwaja Surat' },
+      { name: 'Diamond Market (Surat Diamond Bourse / Mahidharpura)', badge: 'Restricted Trade Zone', badgeClass: 'bg-[#FEF3C7] text-[#92400E]', area: 'Khajod / Mahidharpura / Varachha', desc: 'Global hub for diamond cutting and polishing.', note: 'Visitor access is strictly regulated / must be verified and authorized in advance. Not open for casual walk-in tourism.', query: 'Surat Diamond Bourse, Khajod, Surat' },
+    ];
+
+    // Minimal i18n Dictionary (EN <-> ગુજરાતી)
+    const I18N = {
+      en: {
+        brandTitle: 'Gujarat Travel Assistant',
+        brandSubtitle: 'OFFICIAL TRIP PLANNER',
+        navDestinations: 'Destinations',
+        navFood: 'Food Finder',
+        navStay: 'Stay Options',
+        navBudget: 'Budget & Maps',
+        myTrip: 'My Trip',
+        heroBadge: 'GUJARAT TOURISM • SURAT CITY GUIDE',
+        heroTitle: 'Surat Explorer',
+        heroSubtitle: 'Discover the Diamond & Silk City on the banks of the Tapi River—from 16th-century fortified heritage and historic wooden Jain temples to modern science galleries, vibrant farsan streets, and sunset views at Dumas Sea Face.',
+        startPointLabel: 'CUSTOM STARTING POINT (UPDATES ALL MAPS LINKS)',
+        day1Title: 'Day 1 – Old Surat Heritage Tour',
+        day2Title: 'Day 2 – Modern Surat Explorer',
+        day3Title: 'Day 3 – Nature, Parks & Riverfront (Optional)',
+        foodTitle: 'Local Food & Textile Shopping Guide',
+        budgetTitle: 'Budget Estimator & Route Planner',
+      },
+      gu: {
+        brandTitle: 'ગુજરાત ટ્રાવેલ આસિસ્ટન્ટ',
+        brandSubtitle: 'સત્તાવાર પ્રવાસ પ્લાનર',
+        navDestinations: 'સ્થળો',
+        navFood: 'ફૂડ ફાઇન્ડર',
+        navStay: 'રોકાણના વિકલ્પો',
+        navBudget: 'બજેટ અને નકશા',
+        myTrip: 'મારો પ્રવાસ',
+        heroBadge: 'ગુજરાત ટુરિઝમ • સુરત સિટી ગાઇડ',
+        heroTitle: 'સુરત એક્સપ્લોરર',
+        heroSubtitle: 'તાપી નદીના કિનારે આવેલા ડાયમંડ અને સિલ્ક સિટીની સફર—૧૬મી સદીના કિલ્લા અને લાકડાના જૈન દેરાસરથી લઈને આધુનિક સાયન્સ સેન્ટર, ફરસાણની ગલીઓ અને ડુમસ બીચના સૂર્યાસ્ત સુધી.',
+        startPointLabel: 'કસ્ટમ સ્ટાર્ટિંગ પોઇન્ટ (બધી મેપ્સ લિંક્સ અપડેટ કરે છે)',
+        day1Title: 'દિવસ ૧ – જૂના સુરતનો હેરિટેજ પ્રવાસ',
+        day2Title: 'દિવસ ૨ – આધુનિક સુરત એક્સપ્લોરર',
+        day3Title: 'દિવસ ૩ – પ્રકૃતિ, બગીચા અને રિવરફ્રન્ટ (વૈકલ્પિક)',
+        foodTitle: 'સ્થાનિક ફૂડ અને ટેક્સટાઇલ શોપિંગ ગાઇડ',
+        budgetTitle: 'બજેટ એસ્ટિમેટર અને રૂટ પ્લાનર',
+      },
+    };
+
+    // App State
+    let currentLang = 'en';
+    const allStopIds = [...DAY_STOPS[1], ...DAY_STOPS[2], ...DAY_STOPS[3]].map(s => s.id);
+    const savedStops = new Set(allStopIds); // Default: 18 saved
+    let adults = 2;
+    let children = 1;
+
+    // Helper: Show Toast Notification
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      container.innerHTML = `<div class="toast-enter bg-navy text-white border border-gold/50 px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-gold"></span>${msg}
+      </div>`;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        container.innerHTML = '';
+      }, 2800);
+    }
+
+    // Helper: Build Google Maps Directions URL
+    function getDirectionsUrl(origin, destination) {
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}`;
+    }
+
+    // Helper: Build Multi-stop Route URL
+    function getMultiStopUrl(origin, stops) {
+      if (!stops.length) return '#';
+      const destination = stops[stops.length - 1].query;
+      const waypoints = stops.slice(0, -1).map(s => s.query).join('|');
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}${waypoints ? `&waypoints=${encodeURIComponent(waypoints)}` : ''}`;
+    }
+
+    // Render Stop Cards for Days 1, 2, 3
+    function renderDayStops() {
+      const origin = document.getElementById('start-point-input').value.trim() || 'Surat Railway Station, Surat, Gujarat';
+      document.getElementById('print-start-point').textContent = origin;
+
+      [1, 2, 3].forEach(day => {
+        const container = document.getElementById(`day-${day}-list`);
+        const stops = DAY_STOPS[day];
+
+        // Update route button link
+        document.getElementById(`btn-route-day${day}`).href = getMultiStopUrl(origin, stops);
+
+        container.innerHTML = stops.map(stop => {
+          const isSaved = savedStops.has(stop.id);
+          const badgeHtml = stop.status === 'verified'
+            ? `<span class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] text-[10px] font-bold">Verified Details</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] text-[10px] font-bold">Verify Locally</span>`;
+
+          return `
+            <article class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 card-shadow hover:border-gold/80 transition print-break-inside-avoid">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div class="flex items-start gap-3.5 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-navy text-gold font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">${stop.num}</div>
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-sm sm:text-base font-extrabold text-navy">${stop.name}</h3>
+                      ${badgeHtml}
+                    </div>
+                    <div class="text-[11px] font-semibold text-amber-700">${stop.area}</div>
+                    <p class="text-xs text-gray-600 leading-relaxed">${stop.desc}</p>
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 no-print">
+                  <a href="${getDirectionsUrl(origin, stop.query)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold hover:bg-gold-hover text-navy text-xs font-bold transition shadow-sm whitespace-nowrap">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                    </svg>
+                    Directions
+                  </a>
+                  <button type="button" data-save-id="${stop.id}" class="save-toggle-btn inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${isSaved ? 'bg-navy text-white' : 'bg-gray-100 hover:bg-gray-200 text-gray-700'}">
+                    ${isSaved ? '✓ Saved' : '+ Save'}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Ticket & Hours Row -->
+              <div class="mt-3.5 pt-3 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-gray-600 bg-cream/40 rounded-xl p-2.5">
+                <div><strong class="text-navy">Ticket:</strong> ${stop.ticket}</div>
+                <div><strong class="text-navy">Hours:</strong> ${stop.hours}</div>
+              </div>
+
+              ${stop.foodLink ? `
+                <div class="mt-2.5 text-right no-print">
+                  <a href="#food-section" class="text-[11px] font-bold text-amber-700 hover:text-navy underline underline-offset-2">Explore Surti Dishes in Food Finder →</a>
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+      });
+
+      // Update complete route button (Day 1 + Day 2 + Day 3)
+      const completeStops = [...DAY_STOPS[1].slice(0, 4), DAY_STOPS[2][0], DAY_STOPS[2][4], DAY_STOPS[3][2]];
+      document.getElementById('btn-complete-route').href = getMultiStopUrl(origin, completeStops);
+
+      // Attach save toggle listeners
+      document.querySelectorAll('.save-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.saveId;
+          if (savedStops.has(id)) {
+            savedStops.delete(id);
+            showToast('Removed from My Trip');
+          } else {
+            savedStops.add(id);
+            showToast('Saved to My Trip');
+          }
+          updateSavedCounters();
+          renderDayStops();
+        });
+      });
+    }
+
+    function updateSavedCounters() {
+      const count = savedStops.size;
+      document.getElementById('nav-saved-count').textContent = count;
+      document.getElementById('sidebar-saved-badge').textContent = `${count} saved`;
+      document.getElementById('print-saved-count').textContent = count;
+    }
+
+    // Render Food & Textile Markets
+    function renderFoodAndMarkets() {
+      document.getElementById('food-grid').innerHTML = FOOD_ITEMS.map(item => `
+        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden card-shadow flex flex-col justify-between print-break-inside-avoid">
+          <div>
+            <div class="h-24 bg-gradient-to-br from-navy via-navy-lighter to-amber-700/80 p-3.5 flex items-end">
+              <span class="px-2 py-0.5 rounded bg-gold text-navy text-[9px] font-extrabold tracking-wider uppercase">${item.badge}</span>
+            </div>
+            <div class="p-4 space-y-1.5">
+              <h4 class="text-sm font-extrabold text-navy">${item.name}</h4>
+              <div class="text-[11px] font-semibold text-amber-700">Availability: ${item.avail}</div>
+              <p class="text-xs text-gray-600 leading-relaxed">${item.desc}</p>
+              <div class="text-[11px] text-gray-500 pt-1"><strong class="text-gray-700">Popular Hubs:</strong> ${item.hubs}</div>
+            </div>
+          </div>
+          <div class="px-4 pb-4 no-print">
+            <a href="https://www.google.com/maps/search/${encodeURIComponent(item.query)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-3 py-2 rounded-xl border border-gray-200 bg-cream/60 hover:bg-gold hover:border-gold text-xs font-bold text-navy transition">
+              Find in Food Finder →
+            </a>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('market-grid').innerHTML = MARKETS.map(m => `
+        <div class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 card-shadow flex flex-col justify-between gap-3 print-break-inside-avoid">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-extrabold text-navy">${m.name}</h4>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.badgeClass}">${m.badge}</span>
+            </div>
+            <div class="text-[11px] font-semibold text-amber-700">${m.area}</div>
+            <p class="text-xs text-gray-600 leading-relaxed">${m.desc}</p>
+            ${m.note ? `<div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900">⚠️ ${m.note}</div>` : ''}
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-gray-100">
+            <span class="text-[10px] text-gray-500">Verify market hours locally</span>
+            <a href="https://www.google.com/maps/search/${encodeURIComponent(m.query)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-navy hover:bg-navy-lighter text-white text-[11px] font-bold transition no-print">
+              Maps Pin
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Live Budget Calculator
+    function calculateBudget() {
+      const days = parseInt(document.getElementById('days-select').value, 10) || 2;
+      const foodPerPersonDay = Math.max(0, parseInt(document.getElementById('input-food').value, 10) || 0);
+      const transportPerDay = Math.max(0, parseInt(document.getElementById('input-transport').value, 10) || 0);
+      const shoppingTotal = Math.max(0, parseInt(document.getElementById('input-shopping').value, 10) || 0);
+      const totalPeople = Math.max(1, adults + children);
+
+      const fortCost = document.getElementById('chk-fort').checked ? (adults * 100 + children * 50) : 0;
+      const scienceCost = document.getElementById('chk-science').checked ? (adults * 60 + children * 40) : 0;
+      const khojCost = document.getElementById('chk-khoj').checked ? (adults * 60 + children * 40) : 0;
+      const playCost = document.getElementById('chk-play').checked ? (children * 40) : 0;
+
+      document.getElementById('cost-fort').textContent = `₹${fortCost.toLocaleString('en-IN')}`;
+      document.getElementById('cost-science').textContent = `₹${scienceCost.toLocaleString('en-IN')}`;
+      document.getElementById('cost-khoj').textContent = `₹${khojCost.toLocaleString('en-IN')}`;
+      document.getElementById('cost-play').textContent = `₹${playCost.toLocaleString('en-IN')}`;
+
+      const ticketsTotal = fortCost + scienceCost + khojCost + playCost;
+      const foodTotal = foodPerPersonDay * totalPeople * days;
+      const transportTotal = transportPerDay * days;
+      const grandTotal = ticketsTotal + foodTotal + transportTotal + shoppingTotal;
+      const perPerson = Math.round(grandTotal / totalPeople);
+
+      document.getElementById('adults-count').textContent = adults;
+      document.getElementById('children-count').textContent = children;
+      document.getElementById('sum-tickets').textContent = `₹${ticketsTotal.toLocaleString('en-IN')}`;
+      document.getElementById('sum-food').textContent = `₹${foodTotal.toLocaleString('en-IN')}`;
+      document.getElementById('sum-transport').textContent = `₹${transportTotal.toLocaleString('en-IN')}`;
+      document.getElementById('sum-shopping').textContent = `₹${shoppingTotal.toLocaleString('en-IN')}`;
+      document.getElementById('sum-total').textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+      document.getElementById('sum-per-person').textContent = `(₹${perPerson.toLocaleString('en-IN')} / person)`;
+    }
+
+    // Build Plain-Text Summary for Copy / WhatsApp
+    function buildPlanSummary() {
+      const origin = document.getElementById('start-point-input').value.trim() || 'Surat Railway Station, Surat, Gujarat';
+      const total = document.getElementById('sum-total').textContent;
+      const perPerson = document.getElementById('sum-per-person').textContent;
+      const days = document.getElementById('days-select').value;
+      return `Gujarat Travel Assistant – Surat Explorer Plan\nStart: ${origin}\nDuration: ${days} Days | Saved Places: ${savedStops.size}\n\nDay 1: Surat Fort, Clock Tower, Mughal Sarai, Chintamani Jain Temple, Gopi Talav, Old Surat Farsan Trail, Dutch Garden, Gandhi Baug\nDay 2: Science Centre (City Light), Ambika Niketan, VR Surat, Piplod Food Stop, Dumas Sea Face\n${days === '3' ? 'Day 3: Sarthana Nature Park, Lake Garden Katargam, ISKCON Temple, BAPS Swaminarayan Temple\n' : ''}Note: Fort & Science Centre closed Mondays.\nEstimated Budget: ${total} ${perPerson}`;
+    }
+
+    // Language Toggle
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'gu' : 'en';
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      showToast(currentLang === 'gu' ? 'ભાષા ગુજરાતીમાં બદલાઈ' : 'Language switched to English');
+    }
+
+    // Initialize Everything
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDayStops();
+      renderFoodAndMarkets();
+      updateSavedCounters();
+      calculateBudget();
+
+      // Starting Point Live Update
+      document.getElementById('start-point-input').addEventListener('input', () => {
+        renderDayStops();
+      });
+
+      // Language Toggle
+      document.getElementById('btn-lang-toggle').addEventListener('click', toggleLanguage);
+
+      // My Trip button scrolls to saved section
+      document.getElementById('btn-my-trip').addEventListener('click', () => {
+        showToast(`You have ${savedStops.size} places saved in My Trip`);
+      });
+
+      // Budget Controls
+      document.getElementById('adults-minus').addEventListener('click', () => {
+        if (adults > 1) { adults--; calculateBudget(); }
+      });
+      document.getElementById('adults-plus').addEventListener('click', () => {
+        adults++; calculateBudget();
+      });
+      document.getElementById('children-minus').addEventListener('click', () => {
+        if (children > 0) { children--; calculateBudget(); }
+      });
+      document.getElementById('children-plus').addEventListener('click', () => {
+        children++; calculateBudget();
+      });
+      ['days-select', 'input-food', 'input-transport', 'input-shopping', 'chk-fort', 'chk-science', 'chk-khoj', 'chk-play'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calculateBudget);
+        document.getElementById(id).addEventListener('change', calculateBudget);
+      });
+      document.getElementById('transport-select').addEventListener('change', e => {
+        document.getElementById('transport-hint').textContent = `Mode: ${e.target.value} (editable)`;
+      });
+
+      // Sidebar Quick Actions
+      document.getElementById('btn-add-all').addEventListener('click', () => {
+        allStopIds.forEach(id => savedStops.add(id));
+        updateSavedCounters();
+        renderDayStops();
+        showToast(`All ${savedStops.size} places added to My Trip!`);
+      });
+
+      document.getElementById('btn-reset-plan').addEventListener('click', () => {
+        adults = 2;
+        children = 1;
+        document.getElementById('days-select').value = '2';
+        document.getElementById('transport-select').value = 'Auto-Rickshaw';
+        document.getElementById('transport-hint').textContent = 'Mode: Auto-Rickshaw (editable)';
+        document.getElementById('input-food').value = '400';
+        document.getElementById('input-transport').value = '500';
+        document.getElementById('input-shopping').value = '1000';
+        document.getElementById('chk-fort').checked = true;
+        document.getElementById('chk-science').checked = true;
+        document.getElementById('chk-khoj').checked = false;
+        document.getElementById('chk-play').checked = false;
+        document.getElementById('start-point-input').value = 'Surat Railway Station, Surat, Gujarat';
+        allStopIds.forEach(id => savedStops.add(id));
+        updateSavedCounters();
+        renderDayStops();
+        calculateBudget();
+        showToast('Itinerary & budget reset to defaults');
+      });
+
+      document.getElementById('btn-copy-plan').addEventListener('click', () => {
+        const text = buildPlanSummary();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Trip plan copied to clipboard!');
+      });
+
+      document.getElementById('btn-whatsapp').addEventListener('click', () => {
+        const text = buildPlanSummary();
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('btn-safety-jump').addEventListener('click', () => {
+        const card = document.getElementById('safety-dress-item');
+        const btn = card.querySelector('.accordion-btn');
+        const content = card.querySelector('.accordion-content');
+        const icon = card.querySelector('.accordion-icon');
+        btn.setAttribute('aria-expanded', 'true');
+        content.style.maxHeight = '200px';
+        content.style.opacity = '1';
+        icon.textContent = '−';
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // Accordion Logic
+      document.querySelectorAll('.accordion-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector('.accordion-icon');
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (expanded) {
+            content.style.maxHeight = '0px';
+            content.style.opacity = '0';
+            icon.textContent = '+';
+          } else {
+            content.style.maxHeight = '260px';
+            content.style.opacity = '1';
+            icon.textContent = '−';
+          }
+        });
+      });
+
+      // Active Quick Tab Highlight on Scroll
+      const tabs = document.querySelectorAll('.nav-tab');
+      const sectionIds = ['day-1', 'day-2', 'day-3', 'food-section', 'budget-section'];
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            tabs.forEach(t => {
+              const active = t.dataset.tab === entry.target.id;
+              t.classList.toggle('bg-navy', active);
+              t.classList.toggle('text-white', active);
+              t.classList.toggle('shadow-sm', active);
+              t.classList.toggle('bg-cream', !active);
+              t.classList.toggle('text-gray-700', !active);
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+
+      sectionIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
